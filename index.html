@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -161,6 +162,28 @@
             transform: none;
         }
 
+        .date-copy-group {
+            margin-bottom: 20px;
+        }
+
+        .btn-copy-date {
+            width: 100%;
+            background: #9f7aea;
+            color: white;
+        }
+
+        .btn-copy-date:hover {
+            background: #805ad5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(159, 122, 234, 0.4);
+        }
+
+        .btn-copy-date:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .result {
             background: #f7fafc;
             padding: 20px;
@@ -278,6 +301,10 @@
                 <input type="text" id="birthdate" placeholder="bijv. 15/03/1985 (optioneel)">
             </div>
 
+            <div class="date-copy-group">
+                <button class="btn-copy-date" id="copyDateBtn" onclick="copyBirthdateToClipboard()" disabled>📋 Kopieer geboortedatum (DD/MM/YYYY)</button>
+            </div>
+
             <div class="checkbox-group">
                 <input type="checkbox" id="born1980">
                 <label for="born1980">Geboren in 1980?</label>
@@ -328,6 +355,7 @@
     <script>
         let generatedRRNR = '';
         let generatedIBAN = '';
+        let generatedBirthdate = '';
 
         function generateRRNR() {
             const birthdateInput = document.getElementById('birthdate').value.trim();
@@ -376,6 +404,9 @@
             const month = String(date.getMonth() + 1).padStart(2, '0');
             const day = String(date.getDate()).padStart(2, '0');
             
+            // Store the birthdate in DD/MM/YYYY format for the copy button
+            generatedBirthdate = `${day}/${month}/${year}`;
+            
             // Generate sequence number (001-999)
             const sequenceNumber = String(Math.floor(Math.random() * 999) + 1).padStart(3, '0');
             
@@ -400,6 +431,7 @@
             document.getElementById('result').innerHTML = generatedRRNR;
             document.getElementById('copyBtn').disabled = false;
             document.getElementById('copyBtnSimple').disabled = false;
+            document.getElementById('copyDateBtn').disabled = false;
             
             // Auto-copy to clipboard
             copyToClipboard();
@@ -436,6 +468,25 @@
                 // Fallback method
                 const textarea = document.createElement('textarea');
                 textarea.value = simpleFormat;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast();
+            });
+        }
+
+        function copyBirthdateToClipboard() {
+            if (!generatedBirthdate) return;
+            
+            navigator.clipboard.writeText(generatedBirthdate).then(() => {
+                showToast();
+            }).catch(err => {
+                // Fallback method
+                const textarea = document.createElement('textarea');
+                textarea.value = generatedBirthdate;
                 textarea.style.position = 'fixed';
                 textarea.style.opacity = '0';
                 document.body.appendChild(textarea);
