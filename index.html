@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -18,9 +17,9 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            padding: 20px;
+            padding: 40px 20px 20px;
         }
 
         .page-title {
@@ -28,8 +27,56 @@
             color: white;
             font-size: 36px;
             font-weight: 700;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ── Tabs ── */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            max-width: 1100px;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 10px 22px;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .tab-btn:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 2px;
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background: white;
+            border-color: white;
+            color: #5a4bb5;
+        }
+
+        .tab-panel[hidden] {
+            display: none;
+        }
+
+        .tab-panel {
+            max-width: 1100px;
+            width: 100%;
         }
 
         .main-wrapper {
@@ -240,6 +287,206 @@
             transform: translateY(0);
         }
 
+        /* ── Extra tab: JSON formatter ── */
+        .container-wide {
+            width: 100%;
+            flex: none;
+            min-width: 0;
+        }
+
+        .json-input {
+            width: 100%;
+            min-height: 170px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.45;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .json-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .json-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 14px 0 6px;
+        }
+
+        .json-toolbar .checkbox-group {
+            margin-bottom: 0;
+        }
+
+        .btn-small {
+            flex: 0 0 auto;
+            padding: 9px 16px;
+            font-size: 14px;
+        }
+
+        .btn-clear {
+            background: #edf2f7;
+            color: #4a5568;
+        }
+
+        .btn-clear:hover {
+            background: #e2e8f0;
+        }
+
+        .json-status {
+            min-height: 22px;
+            margin: 8px 0 14px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .json-status.ok { color: #2f855a; }
+        .json-status.error { color: #c53030; }
+
+        .json-block {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .json-block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            background: #f7fafc;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .json-block-title {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .json-block-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .json-output {
+            padding: 14px;
+            max-height: 520px;
+            overflow: auto;
+            background: #fff;
+            color: #333;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre;
+            tab-size: 2;
+        }
+
+        .j-key  { color: #764ba2; }
+        .j-str  { color: #2f855a; }
+        .j-num  { color: #c05621; }
+        .j-lit  { color: #2b6cb0; }
+
+        /* ── Epoch tab ── */
+        .epoch-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: stretch;
+            margin-bottom: 6px;
+        }
+
+        .epoch-toolbar input[type="text"] {
+            flex: 1 1 260px;
+            width: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .epoch-select {
+            flex: 0 0 auto;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .epoch-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .epoch-rows {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .epoch-rows:empty {
+            display: none;
+        }
+
+        .epoch-row {
+            display: grid;
+            grid-template-columns: 170px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .epoch-row:last-child {
+            border-bottom: none;
+        }
+
+        .epoch-row:nth-child(even) {
+            background: #f7fafc;
+        }
+
+        .epoch-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .epoch-value {
+            color: #333;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            word-break: break-word;
+        }
+
+        .epoch-row.epoch-primary .epoch-value {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .epoch-row {
+                grid-template-columns: 1fr auto;
+            }
+            .epoch-label {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container { min-width: 0; padding: 25px; }
+        }
+
         /* ── Walking cat ── */
         .cat-stage {
             position: relative;
@@ -285,6 +532,13 @@
 </head>
 <body>
     <h1 class="page-title">Team Griffin Toolbox</h1>
+
+    <div class="tabs" role="tablist" aria-label="Pagina's">
+        <button class="tab-btn" role="tab" id="tab-toolbox" aria-controls="panel-toolbox" aria-selected="true" tabindex="0">Toolbox</button>
+        <button class="tab-btn" role="tab" id="tab-extra" aria-controls="panel-extra" aria-selected="false" tabindex="-1">JSON fix</button>
+        <button class="tab-btn" role="tab" id="tab-epoch" aria-controls="panel-epoch" aria-selected="false" tabindex="-1">Epoch</button>
+    </div>
+
     <div class="cat-stage">
         <div class="cat-runner">
             <div class="cat-flip">
@@ -292,60 +546,124 @@
             </div>
         </div>
     </div>
-    <div class="main-wrapper">
-        <div class="container">
-            <h1>Rijksregisternummer Generator</h1>
-            
-            <div class="form-group">
-                <label for="birthdate">Geboortedatum (DD/MM/YYYY):</label>
-                <input type="text" id="birthdate" placeholder="bijv. 15/03/1985 (optioneel)">
-            </div>
 
-            <div class="date-copy-group">
-                <button class="btn-copy-date" id="copyDateBtn" onclick="copyBirthdateToClipboard()" disabled>📋 Kopieer geboortedatum (DD/MM/YYYY)</button>
-            </div>
+    <!-- ═══ Tab 1: Toolbox ═══ -->
+    <div class="tab-panel" role="tabpanel" id="panel-toolbox" aria-labelledby="tab-toolbox">
+        <div class="main-wrapper">
+            <div class="container">
+                <h1>Rijksregisternummer Generator</h1>
 
-            <div class="checkbox-group">
-                <input type="checkbox" id="born1980">
-                <label for="born1980">Geboren in 1980?</label>
-            </div>
+                <div class="form-group">
+                    <label for="birthdate">Geboortedatum (DD/MM/YYYY):</label>
+                    <input type="text" id="birthdate" placeholder="bijv. 15/03/1985 (optioneel)">
+                </div>
 
-            <div class="button-group">
-                <button class="btn-generate" onclick="generateRRNR()">Genereer</button>
-                <button class="btn-copy" id="copyBtn" onclick="copyToClipboard()" disabled>Kopieer</button>
-                <button class="btn-copy-simple" id="copyBtnSimple" onclick="copySimpleToClipboard()" disabled>Kopieer eenvoudig</button>
-            </div>
+                <div class="date-copy-group">
+                    <button class="btn-copy-date" id="copyDateBtn" onclick="copyBirthdateToClipboard()" disabled>📋 Kopieer geboortedatum (DD/MM/YYYY)</button>
+                </div>
 
-            <div class="result">
-                <div class="result-label">Gegenereerd Rijksregisternummer:</div>
-                <div class="result-value" id="result">
-                    <span class="result-empty">Klik op 'Genereer'</span>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="born1980">
+                    <label for="born1980">Geboren in 1980?</label>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-generate" onclick="generateRRNR()">Genereer</button>
+                    <button class="btn-copy" id="copyBtn" onclick="copyToClipboard()" disabled>Kopieer</button>
+                    <button class="btn-copy-simple" id="copyBtnSimple" onclick="copySimpleToClipboard()" disabled>Kopieer eenvoudig</button>
+                </div>
+
+                <div class="result">
+                    <div class="result-label">Gegenereerd Rijksregisternummer:</div>
+                    <div class="result-value" id="result">
+                        <span class="result-empty">Klik op 'Genereer'</span>
+                    </div>
+                </div>
+
+                <div class="info">
+                    💡 Laat het datumveld leeg voor een willekeurige geboortedatum
                 </div>
             </div>
 
-            <div class="info">
-                💡 Laat het datumveld leeg voor een willekeurige geboortedatum
+            <div class="container">
+                <h1>Random IBAN Generator</h1>
+
+                <div class="button-group">
+                    <button class="btn-generate" onclick="generateIBAN()">Genereer</button>
+                    <button class="btn-copy" id="copyBtnIban" onclick="copyIBANToClipboard()" disabled>Kopieer</button>
+                    <button class="btn-copy-simple" id="copyBtnIbanSimple" onclick="copyIBANSimpleToClipboard()" disabled>Kopieer eenvoudig</button>
+                </div>
+
+                <div class="result">
+                    <div class="result-label">Gegenereerd IBAN (België):</div>
+                    <div class="result-value" id="resultIban">
+                        <span class="result-empty">Klik op 'Genereer'</span>
+                    </div>
+                </div>
+
+                <div class="info">
+                    🇧🇪 Genereert een geldig Belgisch IBAN nummer
+                </div>
             </div>
         </div>
+    </div>
 
-        <div class="container">
-            <h1>Random IBAN Generator</h1>
-            
-            <div class="button-group">
-                <button class="btn-generate" onclick="generateIBAN()">Genereer</button>
-                <button class="btn-copy" id="copyBtnIban" onclick="copyIBANToClipboard()" disabled>Kopieer</button>
-                <button class="btn-copy-simple" id="copyBtnIbanSimple" onclick="copyIBANSimpleToClipboard()" disabled>Kopieer eenvoudig</button>
-            </div>
+    <!-- ═══ Tab 2: Extra ═══ -->
+    <div class="tab-panel" role="tabpanel" id="panel-extra" aria-labelledby="tab-extra" hidden>
+        <div class="main-wrapper">
+            <div class="container container-wide">
+                <h1>JSON Formatter</h1>
 
-            <div class="result">
-                <div class="result-label">Gegenereerd IBAN (België):</div>
-                <div class="result-value" id="resultIban">
-                    <span class="result-empty">Klik op 'Genereer'</span>
+                <label for="jsonInput">Plak hier je JSON:</label>
+                <textarea id="jsonInput" class="json-input" spellcheck="false" autocomplete="off"
+                    placeholder='Gewone JSON, een geëscapete JSON-string, of regels zoals  "inputJson" : "{\"action\":\"...\"}",'></textarea>
+
+                <div class="json-toolbar">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="expandNested" checked>
+                        <label for="expandNested">JSON-strings in waarden ook uitklappen</label>
+                    </div>
+                    <button class="btn-clear btn-small" id="clearJsonBtn" type="button">Wissen</button>
+                </div>
+
+                <div class="json-status" id="jsonStatus" role="status" aria-live="polite"></div>
+
+                <div id="jsonResults"></div>
+
+                <div class="info">
+                    💡 De JSON wordt automatisch opgeschoond zodra je plakt of typt. Alles blijft in je browser.
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div class="info">
-                🇧🇪 Genereert een geldig Belgisch IBAN nummer
+    <!-- ═══ Tab 3: Epoch ═══ -->
+    <div class="tab-panel" role="tabpanel" id="panel-epoch" aria-labelledby="tab-epoch" hidden>
+        <div class="main-wrapper">
+            <div class="container container-wide">
+                <h1>Epoch Converter</h1>
+
+                <label for="epochInput">Plak hier je timestamp:</label>
+                <div class="epoch-toolbar">
+                    <input type="text" id="epochInput" placeholder="bijv. 1764028800 of 1764028800000" autocomplete="off" spellcheck="false" inputmode="decimal">
+                    <select id="epochUnit" class="epoch-select" aria-label="Eenheid">
+                        <option value="auto">Automatisch</option>
+                        <option value="s">Seconden</option>
+                        <option value="ms">Milliseconden</option>
+                        <option value="us">Microseconden</option>
+                        <option value="ns">Nanoseconden</option>
+                    </select>
+                    <button class="btn-generate btn-small" id="epochNowBtn" type="button">Nu</button>
+                    <button class="btn-clear btn-small" id="epochClearBtn" type="button">Wissen</button>
+                </div>
+
+                <div class="json-status" id="epochStatus" role="status" aria-live="polite"></div>
+
+                <div class="epoch-rows" id="epochRows"></div>
+
+                <div class="info">
+                    💡 Bij 'Automatisch' wordt de eenheid afgeleid uit de grootte van het getal. Alles blijft in je browser.
+                </div>
             </div>
         </div>
     </div>
@@ -618,6 +936,384 @@
                 showToast();
             });
         }
+
+        // ── Tabs ──
+        (function () {
+            const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+
+            function selectTab(tab, focus) {
+                tabs.forEach(t => {
+                    const active = t === tab;
+                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                    t.tabIndex = active ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls')).hidden = !active;
+                });
+                if (focus) tab.focus();
+            }
+
+            tabs.forEach((tab, i) => {
+                tab.addEventListener('click', () => selectTab(tab, false));
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length], true);
+                    if (e.key === 'ArrowLeft')  selectTab(tabs[(i - 1 + tabs.length) % tabs.length], true);
+                });
+            });
+
+            // Toolbox is the default tab
+            selectTab(tabs[0], false);
+        })();
+
+        // ── JSON formatter (Extra tab) ──
+        (function () {
+            const input    = document.getElementById('jsonInput');
+            const status   = document.getElementById('jsonStatus');
+            const results  = document.getElementById('jsonResults');
+            const expandCb = document.getElementById('expandNested');
+            const clearBtn = document.getElementById('clearJsonBtn');
+            let timer = null;
+
+            function copyText(text) {
+                navigator.clipboard.writeText(text).then(showToast).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast();
+                });
+            }
+
+            function downloadText(text, filename) {
+                const blob = new Blob([text], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function tryParse(text) {
+                try { return { ok: true, value: JSON.parse(text) }; }
+                catch (e) { return { ok: false, error: e }; }
+            }
+
+            // Unwrap JSON that was escaped into a string (once or more)
+            function unwrapStrings(value) {
+                let guard = 0;
+                while (typeof value === 'string' && guard++ < 5) {
+                    const r = tryParse(value.trim());
+                    if (!r.ok) break;
+                    value = r.value;
+                }
+                return value;
+            }
+
+            // Recursively turn string values that contain JSON objects/arrays into real objects
+            function expand(value) {
+                if (typeof value === 'string') {
+                    const s = value.trim();
+                    if ((s.startsWith('{') && s.endsWith('}')) || (s.startsWith('[') && s.endsWith(']'))) {
+                        const r = tryParse(s);
+                        if (r.ok && typeof r.value === 'object' && r.value !== null) return expand(r.value);
+                    }
+                    return value;
+                }
+                if (Array.isArray(value)) return value.map(expand);
+                if (value && typeof value === 'object') {
+                    const out = {};
+                    for (const k of Object.keys(value)) out[k] = expand(value[k]);
+                    return out;
+                }
+                return value;
+            }
+
+            // Returns { blocks: [{title, value}] } or { error }
+            function interpret(raw) {
+                const text = raw.trim();
+                const doExpand = expandCb.checked;
+                const prep = v => doExpand ? expand(v) : v;
+
+                // 1. Normal JSON, or JSON that was escaped into a string
+                const first = tryParse(text);
+                if (first.ok) {
+                    const value = unwrapStrings(first.value);
+                    if (typeof value === 'object' && value !== null) {
+                        return { blocks: [{ title: 'JSON', value: prep(value) }] };
+                    }
+                    return { error: 'Dit is geldige JSON, maar geen object of lijst.' };
+                }
+
+                // 2. Key/value lines copied from a log, e.g.  "inputJson" : "{...}",
+                const wrapped = tryParse('{' + text.replace(/,\s*$/, '') + '}');
+                if (wrapped.ok && typeof wrapped.value === 'object' && !Array.isArray(wrapped.value)) {
+                    const keys = Object.keys(wrapped.value);
+                    if (keys.length) {
+                        return {
+                            blocks: keys.map(k => ({
+                                title: k,
+                                value: prep(unwrapStrings(wrapped.value[k]))
+                            }))
+                        };
+                    }
+                }
+
+                return { error: 'Ongeldige JSON: ' + first.error.message };
+            }
+
+            function escapeHtml(s) {
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function highlight(json) {
+                const re = /("(\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?)/g;
+                return escapeHtml(json).replace(re, (m) => {
+                    if (m.startsWith('"')) return /:\s*$/.test(m) ? `<span class="j-key">${m}</span>` : `<span class="j-str">${m}</span>`;
+                    if (m === 'true' || m === 'false' || m === 'null') return `<span class="j-lit">${m}</span>`;
+                    return `<span class="j-num">${m}</span>`;
+                });
+            }
+
+            function fileNameFor(title) {
+                const safe = title.replace(/[^a-z0-9_\-]+/gi, '_').replace(/^_+|_+$/g, '').toLowerCase();
+                return (safe && safe !== 'json' ? safe : 'output') + '.json';
+            }
+
+            function renderBlock(block) {
+                const pretty = JSON.stringify(block.value, null, 2);
+                const lines = pretty.split('\n').length;
+
+                const wrap = document.createElement('div');
+                wrap.className = 'json-block';
+
+                const header = document.createElement('div');
+                header.className = 'json-block-header';
+
+                const title = document.createElement('span');
+                title.className = 'json-block-title';
+                title.textContent = `${block.title} · ${lines} regels`;
+
+                const actions = document.createElement('div');
+                actions.className = 'json-block-actions';
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'btn-copy btn-small';
+                copyBtn.textContent = 'Kopieer';
+                copyBtn.addEventListener('click', () => copyText(pretty));
+
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'btn-copy-simple btn-small';
+                dlBtn.textContent = 'Download .json';
+                dlBtn.addEventListener('click', () => downloadText(pretty, fileNameFor(block.title)));
+
+                actions.append(copyBtn, dlBtn);
+                header.append(title, actions);
+
+                const pre = document.createElement('pre');
+                pre.className = 'json-output';
+                pre.innerHTML = highlight(pretty);
+
+                wrap.append(header, pre);
+                return wrap;
+            }
+
+            function setStatus(text, kind) {
+                status.textContent = text;
+                status.className = 'json-status' + (kind ? ' ' + kind : '');
+            }
+
+            function process() {
+                const raw = input.value;
+                results.replaceChildren();
+
+                if (!raw.trim()) {
+                    setStatus('', '');
+                    return;
+                }
+
+                const out = interpret(raw);
+                if (out.error) {
+                    setStatus(out.error, 'error');
+                    return;
+                }
+
+                out.blocks.forEach(b => results.appendChild(renderBlock(b)));
+                setStatus(
+                    out.blocks.length > 1
+                        ? `Geldige JSON · ${out.blocks.length} onderdelen herkend`
+                        : 'Geldige JSON',
+                    'ok'
+                );
+            }
+
+            input.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(process, 150);
+            });
+            expandCb.addEventListener('change', process);
+            clearBtn.addEventListener('click', () => {
+                input.value = '';
+                process();
+                input.focus();
+            });
+        })();
+
+        // ── Epoch converter ──
+        (function () {
+            const input    = document.getElementById('epochInput');
+            const unitSel  = document.getElementById('epochUnit');
+            const status   = document.getElementById('epochStatus');
+            const rows     = document.getElementById('epochRows');
+            const nowBtn   = document.getElementById('epochNowBtn');
+            const clearBtn = document.getElementById('epochClearBtn');
+
+            const UNIT_NAMES = { s: 'seconden', ms: 'milliseconden', us: 'microseconden', ns: 'nanoseconden' };
+            const TO_MS = { s: 1000, ms: 1, us: 1 / 1000, ns: 1 / 1e6 };
+
+            function copyText(text) {
+                navigator.clipboard.writeText(text).then(showToast).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast();
+                });
+            }
+
+            function detectUnit(n) {
+                const a = Math.abs(n);
+                if (a < 1e11) return 's';    // tot het jaar 5138
+                if (a < 1e14) return 'ms';
+                if (a < 1e17) return 'us';
+                return 'ns';
+            }
+
+            function formatIn(date, timeZone) {
+                const opts = {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit',
+                    timeZoneName: 'short', hour12: false
+                };
+                if (timeZone) opts.timeZone = timeZone;
+                if (date.getUTCMilliseconds() !== 0) opts.fractionalSecondDigits = 3;
+                return new Intl.DateTimeFormat('nl-BE', opts).format(date);
+            }
+
+            function relative(date) {
+                const diffSec = Math.round((date.getTime() - Date.now()) / 1000);
+                const abs = Math.abs(diffSec);
+                const rtf = new Intl.RelativeTimeFormat('nl', { numeric: 'auto' });
+                const steps = [
+                    ['year', 31536000], ['month', 2592000], ['week', 604800],
+                    ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]
+                ];
+                for (const [unit, secs] of steps) {
+                    if (abs >= secs || unit === 'second') {
+                        return rtf.format(Math.round(diffSec / secs), unit);
+                    }
+                }
+            }
+
+            function row(label, value, primary) {
+                const el = document.createElement('div');
+                el.className = 'epoch-row' + (primary ? ' epoch-primary' : '');
+
+                const l = document.createElement('span');
+                l.className = 'epoch-label';
+                l.textContent = label;
+
+                const v = document.createElement('span');
+                v.className = 'epoch-value';
+                v.textContent = value;
+
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'btn-copy btn-small';
+                b.textContent = 'Kopieer';
+                b.addEventListener('click', () => copyText(value));
+
+                el.append(l, v, b);
+                return el;
+            }
+
+            function setStatus(text, kind) {
+                status.textContent = text;
+                status.className = 'json-status' + (kind ? ' ' + kind : '');
+            }
+
+            function process() {
+                rows.replaceChildren();
+                const raw = input.value.trim().replace(/[\s_,']/g, '');
+
+                if (!raw) {
+                    setStatus('', '');
+                    return;
+                }
+
+                if (!/^-?\d+(\.\d+)?$/.test(raw)) {
+                    setStatus('Dit is geen geldige timestamp. Gebruik enkel cijfers (eventueel met een decimaal punt).', 'error');
+                    return;
+                }
+
+                const n = Number(raw);
+                const unit = unitSel.value === 'auto' ? detectUnit(n) : unitSel.value;
+                const date = new Date(n * TO_MS[unit]);
+
+                if (isNaN(date.getTime())) {
+                    setStatus(`Deze waarde is te groot om als ${UNIT_NAMES[unit]} te lezen. Kies een andere eenheid.`, 'error');
+                    return;
+                }
+
+                const iso = date.toISOString();
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+                rows.append(
+                    row('Brussel', formatIn(date, 'Europe/Brussels'), true),
+                    row('UTC', formatIn(date, 'UTC')),
+                    row('ISO 8601', iso)
+                );
+                if (tz && tz !== 'Europe/Brussels') {
+                    rows.append(row(`Lokaal (${tz})`, formatIn(date)));
+                }
+                rows.append(
+                    row('Relatief', relative(date)),
+                    row('Seconden', String(Math.floor(date.getTime() / 1000))),
+                    row('Milliseconden', String(date.getTime()))
+                );
+
+                setStatus(
+                    unitSel.value === 'auto'
+                        ? `Herkend als ${UNIT_NAMES[unit]}`
+                        : `Gelezen als ${UNIT_NAMES[unit]}`,
+                    'ok'
+                );
+            }
+
+            input.addEventListener('input', process);
+            unitSel.addEventListener('change', process);
+            nowBtn.addEventListener('click', () => {
+                input.value = String(Date.now());
+                unitSel.value = 'ms';
+                process();
+            });
+            clearBtn.addEventListener('click', () => {
+                input.value = '';
+                unitSel.value = 'auto';
+                process();
+                input.focus();
+            });
+        })();
 
         // ── Walking cat logic ──
         (function () {
