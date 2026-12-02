@@ -565,8 +565,8 @@
                 <h1>Rijksregisternummer Generator</h1>
 
                 <div class="form-group">
-                    <label for="birthdate">Geboortedatum (DD/MM/YYYY):</label>
-                    <input type="text" id="birthdate" placeholder="bijv. 15/03/1985 (optioneel)">
+                    <label for="birthdate">Geboortedatum (DD/MM/YYYY of DDMMYYYY):</label>
+                    <input type="text" id="birthdate" placeholder="bijv. 15/03/1985 of 15031985 (optioneel)">
                 </div>
 
                 <div class="date-copy-group">
@@ -700,18 +700,27 @@
                 const day = Math.floor(Math.random() * daysInMonth) + 1;
                 date = new Date(1980, month - 1, day);
             } else if (birthdateInput) {
-                // Parse input date
-                const parts = birthdateInput.split('/');
+                // Parse input date: DD/MM/YYYY or DDMMYYYY
+                let parts;
+                if (/^\d{8}$/.test(birthdateInput)) {
+                    parts = [
+                        birthdateInput.slice(0, 2),
+                        birthdateInput.slice(2, 4),
+                        birthdateInput.slice(4, 8)
+                    ];
+                } else {
+                    parts = birthdateInput.split('/');
+                }
                 if (parts.length !== 3) {
-                    alert('Ongeldige datum! Gebruik formaat DD/MM/YYYY');
+                    alert('Ongeldige datum! Gebruik formaat DD/MM/YYYY of DDMMYYYY');
                     return;
                 }
-                const day = parseInt(parts[0]);
-                const month = parseInt(parts[1]);
-                const year = parseInt(parts[2]);
+                const day = parseInt(parts[0], 10);
+                const month = parseInt(parts[1], 10);
+                const year = parseInt(parts[2], 10);
                 
                 if (isNaN(day) || isNaN(month) || isNaN(year)) {
-                    alert('Ongeldige datum! Gebruik formaat DD/MM/YYYY');
+                    alert('Ongeldige datum! Gebruik formaat DD/MM/YYYY of DDMMYYYY');
                     return;
                 }
                 
