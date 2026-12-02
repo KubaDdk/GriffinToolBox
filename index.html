@@ -258,6 +258,17 @@
             font-style: italic;
         }
 
+        .result-sex {
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-sex:empty {
+            display: none;
+        }
+
         .info {
             margin-top: 15px;
             padding: 12px;
@@ -578,6 +589,7 @@
                     <div class="result-value" id="result">
                         <span class="result-empty">Klik op 'Genereer'</span>
                     </div>
+                    <div class="result-sex" id="resultSex"></div>
                 </div>
 
                 <div class="info">
@@ -747,6 +759,12 @@
             
             // Display result
             document.getElementById('result').innerHTML = generatedRRNR;
+
+            // Sex is encoded in the sequence number: odd = man, even = woman
+            const isMale = parseInt(sequenceNumber, 10) % 2 === 1;
+            document.getElementById('resultSex').textContent =
+                'Geslacht: ' + (isMale ? 'Man' : 'Vrouw');
+
             document.getElementById('copyBtn').disabled = false;
             document.getElementById('copyBtnSimple').disabled = false;
             document.getElementById('copyDateBtn').disabled = false;
