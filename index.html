@@ -505,7 +505,7 @@
             width: 100%;
             height: 55px;
             margin-bottom: -12px;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .cat-runner {
@@ -539,6 +539,51 @@
             65%  { transform: translateY(-21px); }
             100% { transform: translateY(0); }
         }
+
+        /* ── Comic speech bubble ── */
+        .cat-bubble {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 8px;
+            padding: 6px 14px;
+            background: white;
+            color: #333;
+            border: 2px solid #333;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 700;
+            width: max-content;
+            max-width: 260px;
+            text-align: center;
+            line-height: 1.3;
+            white-space: normal;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.5);
+            transform-origin: var(--tail-x, 50%) 100%;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+
+        .cat-bubble.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* little tail pointing down at the cat */
+        .cat-bubble::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: var(--tail-x, 50%);
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-right: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: translate(-50%, -5px) rotate(45deg);
+        }
     </style>
 </head>
 <body>
@@ -552,6 +597,7 @@
 
     <div class="cat-stage">
         <div class="cat-runner">
+            <div class="cat-bubble" id="catBubble" aria-hidden="true">Miau!</div>
             <div class="cat-flip">
                 <span class="cat-emoji">🐈</span>
             </div>
@@ -1348,11 +1394,14 @@
             const flip    = document.querySelector('.cat-flip');
             const emoji   = document.querySelector('.cat-emoji');
             const stage   = document.querySelector('.cat-stage');
+            const bubble  = document.getElementById('catBubble');
 
             const SPEED = 1.5; // px per frame
             let pos  = 0;
             let dir  = 1;  // 1 = right, -1 = left
             let jumping = false;
+            let clicks = 0;
+            let bubbleTimer = null;
 
             function maxPos() {
                 return stage.offsetWidth - 55;
@@ -1363,6 +1412,44 @@
                 flip.style.transform = dir === 1 ? 'scaleX(-1)' : 'scaleX(1)';
             }
 
+            // Comic-style speech bubble (silent, text only)
+            const MESSAGES = [
+                'Stop it!',
+                'Go back to work!',
+                'Leave me alone!',
+                'So you have chosen death.',
+                'Great, now I smell like peasant.',
+                'I just spent four hours getting my fur right, and you ruined it in two seconds.'
+            ];
+            let lastMsg = -1;
+
+            // Keep the bubble on screen and its tail pointing at the cat
+            function positionBubble() {
+                const w = bubble.offsetWidth;
+                const catCenter = runner.offsetWidth / 2;
+                const stageLeft = stage.getBoundingClientRect().left;
+                const vw = document.documentElement.clientWidth;
+                let edge = pos + catCenter - w / 2;
+                const minEdge = 8 - stageLeft;
+                const maxEdge = vw - 8 - stageLeft - w;
+                edge = Math.max(minEdge, Math.min(maxEdge, edge));
+                bubble.style.left = (edge - pos) + 'px';
+                bubble.style.setProperty('--tail-x', (pos + catCenter - edge) + 'px');
+            }
+
+            function showMiau() {
+                // Random message, never the same one twice in a row
+                let i;
+                do { i = Math.floor(Math.random() * MESSAGES.length); }
+                while (MESSAGES.length > 1 && i === lastMsg);
+                lastMsg = i;
+                bubble.textContent = MESSAGES[i];
+                positionBubble();
+                bubble.classList.add('show');
+                clearTimeout(bubbleTimer);
+                bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1800);
+            }
+
             applyFlip();
 
             function tick() {
@@ -1371,12 +1458,16 @@
                 if (pos >= max) { pos = max; dir = -1; applyFlip(); }
                 if (pos <= 0)   { pos = 0;   dir =  1; applyFlip(); }
                 runner.style.left = pos + 'px';
+                if (bubble.classList.contains('show')) positionBubble();
                 requestAnimationFrame(tick);
             }
 
             requestAnimationFrame(tick);
 
             emoji.addEventListener('click', () => {
+                clicks++;
+                if (clicks % 10 === 0) showMiau();
+
                 // Reverse direction
                 dir = -dir;
                 applyFlip();
